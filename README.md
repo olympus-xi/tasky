@@ -5,8 +5,16 @@ no runtime dependencies.
 
 ## Install
 
+From a clone of this repository:
+
 ```bash
 python -m pip install -e .
+```
+
+Or install the latest `main` directly from GitHub:
+
+```bash
+python -m pip install git+https://github.com/olympus-xi/tasky
 ```
 
 ## Usage
@@ -40,6 +48,19 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
+## Landing page
+
+A static landing page lives in [`web/`](web/). It is plain HTML, CSS, and
+JavaScript with no build step. Asset paths are relative to that folder, so
+serve it from `web/`:
+
+```bash
+python -m http.server 8000 --directory web
+# then visit http://localhost:8000
+```
+
+The install snippet on the page matches the GitHub install command above.
+
 ## Layout
 
 ```
@@ -52,4 +73,9 @@ src/tasky/
 tests/
   test_storage.py
   test_cli.py
+web/
+  index.html      # landing page
+  css/styles.css  # styles and theme variables
+  js/main.js      # theme, nav, copy, footer year
+  README.md       # how to preview the page
 ```
